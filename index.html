@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Replica Coderick AI</title>
+
+  <!-- Simulazione assets -->
+  <link rel="icon" href="favicon.ico" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+    }
+
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      z-index: 9999;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #eee;
+      border-top: 5px solid #2bab7f;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #app {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: #22b8d1;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <h1>Coderick AI (Replica)</h1>
+  <p>Questa è una replica semplificata del sito originale.</p>
+
+  <button class="btn" onclick="login()">Simula Login</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+  // Simula caricamento
+  window.onload = () => {
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+    }, 1500);
+  };
+
+  // Simula login come nel file originale
+  function login() {
+    localStorage.setItem('refresh-token-ttl', Date.now() + 3600000);
+    document.getElementById('status').innerText = 'Login simulato!';
+  }
+
+  // Controllo token (ispirato al file originale)
+  (function checkLogin() {
+    const ttl = localStorage.getItem('refresh-token-ttl');
+
+    if (!ttl || parseInt(ttl) < Date.now()) {
+      console.log('Utente non autenticato');
+    } else {
+      console.log('Utente autenticato');
+    }
+  })();
+</script>
+
+</body>
+</html>
